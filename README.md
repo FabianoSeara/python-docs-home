@@ -6,8 +6,6 @@ A single-page, reference-manual style homepage for the Python 3.15.0 documentati
 
 **Live demo:** https://fabianoseara.github.io/python-docs-home/
 
-![Screenshot of the homepage in light theme](images/screenshot-light.png)
-
 | Light | Dark |
 |---|---|
 | ![Light theme](images/screenshot-light.png) | ![Dark theme](images/screenshot-dark.png) |
