@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 3.15 Docs Home</title>
+<style>
+/* Layout: a reference manual. Slim utility header, index strip, one dense two-column body with a narrow right rail. Flat, 0px radius, thin rules for depth. */
+:root {
+  --bg: #ffffff;
+  --surface: #f5f8fa;
+  --fg: #1d2733;
+  --muted: #55626f;
+  --brand: #0072AA;
+  --link: #0072AA;
+  --accent: #E6DB74;
+  --on-accent: #1d2733;
+  --line: #D9D9D9;
+  --ok: #008000;
+  --font: "Avenir Next", "Avenir", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11171d; --surface: #182029; --fg: #e4e9ee; --muted: #9ba8b4;
+    --brand: #62b8e6; --link: #6cc0ea; --line: #2c3743; --ok: #5fc15f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11171d; --surface: #182029; --fg: #e4e9ee; --muted: #9ba8b4;
+  --brand: #62b8e6; --link: #6cc0ea; --line: #2c3743; --ok: #5fc15f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font); font-size: 16px; line-height: 1.5;
+  padding-left: max(0px, env(safe-area-inset-left, 0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+}
+.in {
+  max-width: 1120px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--link); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--accent); color: var(--on-accent); text-decoration-color: transparent; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+ul { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, p { margin: 0; }
+
+/* top rule + utility header */
+.rule { height: 4px; background: var(--brand); }
+.top { border-bottom: 1px solid var(--line); }
+.top .in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--brand); font-weight: 700; font-size: 20px; text-decoration: none; letter-spacing: -.01em; }
+.brand:hover { background: none; color: var(--brand); }
+.brand svg { display: block; width: 28px; height: 28px; flex: none; }
+.brand small { font-weight: 500; color: var(--muted); font-size: 14px; letter-spacing: 0; }
+.tools { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; }
+
+.menu { position: relative; }
+.menu summary {
+  list-style: none; cursor: pointer; border: 1px solid var(--line); padding: 4px 10px; background: var(--bg);
+  color: var(--fg); display: flex; gap: 6px; align-items: center; user-select: none;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after { content: ""; border: 4px solid transparent; border-top-color: var(--brand); margin-top: 4px; }
+.menu[open] summary { border-color: var(--brand); }
+.menu .lbl { color: var(--muted); }
+.menu ul {
+  position: absolute; right: 0; top: calc(100% + 2px); z-index: 20; min-width: 230px; max-height: 340px; overflow: auto;
+  background: var(--bg); border: 1px solid var(--brand); padding: 4px 0;
+}
+.menu li a { display: flex; justify-content: space-between; gap: 12px; padding: 4px 12px; text-decoration: none; color: var(--fg); }
+.menu li a:hover { background: var(--accent); color: var(--on-accent); }
+.menu li a.cur { font-weight: 700; color: var(--brand); }
+.menu li a.cur:hover { color: var(--on-accent); }
+.tag { font-size: 12px; color: var(--muted); }
+.menu li a:hover .tag { color: var(--on-accent); }
+
+.theme { display: flex; border: 1px solid var(--line); }
+.theme button {
+  font: inherit; font-size: 13px; background: var(--bg); color: var(--muted); border: 0; border-left: 1px solid var(--line);
+  padding: 4px 9px; cursor: pointer;
+}
+.theme button:first-child { border-left: 0; }
+.theme button[aria-pressed="true"] { background: var(--brand); color: var(--bg); font-weight: 600; }
+
+/* index strip */
+.strip { background: var(--surface); border-bottom: 1px solid var(--line); font-size: 14px; }
+.strip .in { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; padding-block: 8px; }
+.strip .path { color: var(--muted); }
+.strip .path b { color: var(--fg); font-weight: 600; }
+.strip nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-left: auto; }
+
+/* body */
+.page { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 32px; padding-block: 28px 48px; }
+.page > * { min-width: 0; }
+h1 { color: var(--brand); font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -.015em; }
+.mark { display: block; width: 56px; height: 6px; background: var(--accent); margin: 10px 0 14px; }
+.lede { max-width: 66ch; }
+.lede + .lede { margin-top: 6px; }
+.badge { display: inline-block; font-family: var(--mono); font-size: 13px; border: 1px solid var(--line); padding: 0 6px; background: var(--surface); }
+.status { color: var(--ok); font-weight: 600; font-size: 14px; }
+
+h2 { color: var(--brand); font-size: 20px; line-height: 1.25; font-weight: 700; margin-top: 30px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.item h3 { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.item p { color: var(--muted); font-size: 14.5px; margin-top: 1px; }
+.subs { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 5px; font-size: 14px; }
+.subs a { white-space: nowrap; }
+
+.cols.tight .item { padding: 8px 0; }
+.idx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.idx li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.idx li span { display: block; color: var(--muted); font-size: 14px; }
+.idx a { font-weight: 600; }
+.quick { font-size: 14.5px; }
+.quick li { display: flex; gap: 14px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.quick li > span { flex: 0 0 150px; color: var(--muted); }
+.quick li > div { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+code { font-family: var(--mono); font-size: .92em; }
+
+/* rail */
+.rail { font-size: 14px; }
+.rail section { border: 1px solid var(--line); margin-bottom: 16px; }
+.rail h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--brand); background: var(--surface); padding: 7px 12px; border-bottom: 1px solid var(--line); font-weight: 700; }
+.rail ul { padding: 8px 12px; }
+.rail li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+.rail li .tag { font-size: 12px; }
+.search { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.search input { font: inherit; padding: 6px 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); width: 100%; }
+.search input::placeholder { color: var(--muted); }
+.btn { display: inline-block; text-align: center; background: var(--brand); color: var(--bg); padding: 6px 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--brand); }
+.btn:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+footer { border-top: 1px solid var(--line); background: var(--surface); font-size: 13px; color: var(--muted); }
+footer .in { padding-block: 16px; display: grid; gap: 4px; }
+
+@media (max-width: 860px) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .strip nav { margin-left: 0; }
+}
+@media (max-width: 620px) {
+  .cols, .idx { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 27px; }
+  .tools { margin-left: 0; }
+  .quick li { flex-direction: column; gap: 2px; }
+  .quick li > span { flex: none; }
+  .menu ul { right: auto; left: 0; }
+  .subs a { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="rule"></div>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#top" aria-label="Python 3.15.0 documentation home">
+      <!-- neutral two-square mark; swap in the official Python logo from python.org/community/logos if you have the right to use it -->
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="17" height="17" fill="#0072AA"/><rect x="10" y="10" width="17" height="17" fill="#E6DB74"/><rect x="10" y="10" width="8" height="8" fill="#00587f"/></svg>
+      <span>Python <small>3.15.0 documentation</small></span>
+    </a>
+    <div class="tools">
+      <details class="menu" id="m-ver">
+        <summary><span class="lbl">Version</span> 3.15.0</summary>
+        <ul>
+          <li><a href="https://docs.python.org/dev/" target="_blank" rel="noopener">dev (3.16) <span class="tag">in development</span></a></li>
+          <li><a class="cur" href="https://docs.python.org/3.15/" target="_blank" rel="noopener">3.15.0 <span class="tag">stable</span></a></li>
+          <li><a href="https://docs.python.org/3.14/" target="_blank" rel="noopener">3.14 <span class="tag">bugfix</span></a></li>
+          <li><a href="https://docs.python.org/3.13/" target="_blank" rel="noopener">3.13 <span class="tag">security</span></a></li>
+          <li><a href="https://docs.python.org/3.12/" target="_blank" rel="noopener">3.12 <span class="tag">security</span></a></li>
+          <li><a href="https://docs.python.org/3.11/" target="_blank" rel="noopener">3.11 <span class="tag">security</span></a></li>
+          <li><a href="https://docs.python.org/3.10/" target="_blank" rel="noopener">3.10 <span class="tag">end of life</span></a></li>
+          <li><a href="https://docs.python.org/3.9/" target="_blank" rel="noopener">3.9 <span class="tag">end of life</span></a></li>
+          <li><a href="https://www.python.org/doc/versions/" target="_blank" rel="noopener">All versions</a></li>
+        </ul>
+      </details>
+      <details class="menu" id="m-lang">
+        <summary><span class="lbl">Language</span> English</summary>
+        <ul>
+          <li><a class="cur" href="https://docs.python.org/3.15/" target="_blank" rel="noopener">English</a></li>
+          <li><a href="https://docs.python.org/es/3.15/" target="_blank" rel="noopener">Spanish</a></li>
+          <li><a href="https://docs.python.org/fr/3.15/" target="_blank" rel="noopener">French</a></li>
+          <li><a href="https://docs.python.org/it/3.15/" target="_blank" rel="noopener">Italian</a></li>
+          <li><a href="https://docs.python.org/ja/3.15/" target="_blank" rel="noopener">Japanese</a></li>
+          <li><a href="https://docs.python.org/ko/3.15/" target="_blank" rel="noopener">Korean</a></li>
+          <li><a href="https://docs.python.org/pl/3.15/" target="_blank" rel="noopener">Polish</a></li>
+          <li><a href="https://docs.python.org/pt-br/3.15/" target="_blank" rel="noopener">Brazilian Portuguese</a></li>
+          <li><a href="https://docs.python.org/tr/3.15/" target="_blank" rel="noopener">Turkish</a></li>
+          <li><a href="https://docs.python.org/zh-cn/3.15/" target="_blank" rel="noopener">Simplified Chinese</a></li>
+          <li><a href="https://docs.python.org/zh-tw/3.15/" target="_blank" rel="noopener">Traditional Chinese</a></li>
+        </ul>
+      </details>
+      <div class="theme" role="group" aria-label="Theme">
+        <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-mode="light" aria-pressed="false">Light</button>
+        <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="in">
+    <span class="path"><a href="https://www.python.org/" target="_blank" rel="noopener">Python</a> &raquo; <a href="https://docs.python.org/3.15/" target="_blank" rel="noopener">3.15.0 Documentation</a> &raquo; <b>Contents</b></span>
+    <nav aria-label="Indices">
+      <a href="https://docs.python.org/3.15/genindex.html" target="_blank" rel="noopener">Index</a>
+      <a href="https://docs.python.org/3.15/py-modindex.html" target="_blank" rel="noopener">Modules</a>
+      <a href="https://docs.python.org/3.15/glossary.html" target="_blank" rel="noopener">Glossary</a>
+      <a href="https://docs.python.org/3.15/search.html" target="_blank" rel="noopener">Search</a>
+    </nav>
+  </div>
+</div>
+
+<main class="in page" id="top">
+  <div>
+    <h1>Python 3.15.0 documentation</h1>
+    <span class="mark" aria-hidden="true"></span>
+    <p class="lede">Welcome. This is the reference documentation for Python <span class="badge">3.15.0</span>, organized the way the manual is: start with the tutorial, look things up in the library and language references, and use the HOWTOs for focused topics.</p>
+    <p class="lede"><a href="https://docs.python.org/3.15/whatsnew/3.15.html" target="_blank" rel="noopener"><b>What's new in Python 3.15?</b></a> &nbsp;or&nbsp; <a href="https://docs.python.org/3.15/whatsnew/index.html" target="_blank" rel="noopener">all "What's new" documents since 3.0</a></p>
+
+    <h2>Documentation</h2>
+    <div class="cols">
+      <div class="item">
+        <h3><a href="https://docs.python.org/3.15/tutorial/index.html" target="_blank" rel="noopener">Tutorial</a></h3>
+        <p>Start here: a tour of the language and its standard library.</p>
+        <div class="subs">
+          <a href="https://docs.python.org/3.15/tutorial/introduction.html" target="_blank" rel="noopener">Informal introduction</a>
+          <a href="https://docs.python.org/3.15/tutorial/controlflow.html" target="_blank" rel="noopener">Control flow</a>
+          <a href="https://docs.python.org/3.15/tutorial/datastructures.html" target="_blank" rel="noopener">Data structures</a>
+          <a href="https://docs.python.org/3.15/tutorial/modules.html" target="_blank" rel="noopener">Modules</a>
+          <a href="https://docs.python.org/3.15/tutorial/classes.html" target="_blank" rel="noopener">Classes</a>
+          <a href="https://docs.python.org/3.15/tutorial/venv.html" target="_blank" rel="noopener">Virtual environments</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3><a href="https://docs.python.org/3.15/library/index.html" target="_blank" rel="noopener">Library Reference</a></h3>
+        <p>Keep this under your pillow: the standard library, module by module.</p>
+        <div class="subs">
+          <a href="https://docs.python.org/3.15/library/functions.html" target="_blank" rel="noopener">Built-in functions</a>
+          <a href="https://docs.python.org/3.15/library/stdtypes.html" target="_blank" rel="noopener">Built-in types</a>
+          <a href="https://docs.python.org/3.15/library/exceptions.html" target="_blank" rel="noopener">Built-in exceptions</a>
+          <a href="https://docs.python.org/3.15/library/constants.html" target="_blank" rel="noopener">Built-in constants</a>
+          <a href="https://docs.python.org/3.15/py-modindex.html" target="_blank" rel="noopener">Module index</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3><a href="https://docs.python.org/3.15/reference/index.html" target="_blank" rel="noopener">Language Reference</a></h3>
+        <p>Syntax and language elements, stated precisely.</p>
+        <div class="subs">
+          <a href="https://docs.python.org/3.15/reference/lexical_analysis.html" target="_blank" rel="noopener">Lexical analysis</a>
+          <a href="https://docs.python.org/3.15/reference/datamodel.html" target="_blank" rel="noopener">Data model</a>
+          <a href="https://docs.python.org/3.15/reference/executionmodel.html" target="_blank" rel="noopener">Execution model</a>
+          <a href="https://docs.python.org/3.15/reference/expressions.html" target="_blank" rel="noopener">Expressions</a>
+          <a href="https://docs.python.org/3.15/reference/compound_stmts.html" target="_blank" rel="noopener">Compound statements</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3><a href="https://docs.python.org/3.15/library/functions.html" target="_blank" rel="noopener">Built-ins</a></h3>
+        <p>Functions, constants, types and exceptions available without an import.</p>
+        <div class="subs">
+          <a href="https://docs.python.org/3.15/library/functions.html#print" target="_blank" rel="noopener"><code>print()</code></a>
+          <a href="https://docs.python.org/3.15/library/functions.html#len" target="_blank" rel="noopener"><code>len()</code></a>
+          <a href="https://docs.python.org/3.15/library/functions.html#open" target="_blank" rel="noopener"><code>open()</code></a>
+          <a href="https://docs.python.org/3.15/library/functions.html#sorted" target="_blank" rel="noopener"><code>sorted()</code></a>
+          <a href="https://docs.python.org/3.15/library/functions.html#isinstance" target="_blank" rel="noopener"><code>isinstance()</code></a>
+          <a href="https://docs.python.org/3.15/library/functions.html#range" target="_blank" rel="noopener"><code>range</code></a>
+        </div>
+      </div>
+      <div class="item">
+        <h3><a href="https://docs.python.org/3.15/using/index.html" target="_blank" rel="noopener">Python Setup and Usage</a></h3>
+        <p>How to install and use Python on different platforms.</p>
+        <div class="subs">
+          <a href="https://docs.python.org/3.15/using/cmdline.html" target="_blank" rel="noopener">Command line and environment</a>
+          <a href="https://docs.python.org/3.15/using/windows.html" target="_blank" rel="noopener">Windows</a>
+          <a href="https://docs.python.org/3.15/using/unix.html" target="_blank" rel="noopener">Unix</a>
+          <a href="https://docs.python.org/3.15/using/mac.html" target="_blank" rel="noopener">macOS</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3><a href="https://docs.python.org/3.15/howto/index.html" target="_blank" rel="noopener">Python HOWTOs</a></h3>
+        <p>In-depth documents on specific topics.</p>
+        <div class="subs">
+          <a href="https://docs.python.org/3.15/howto/logging.html" target="_blank" rel="noopener">Logging</a>
+          <a href="https://docs.python.org/3.15/howto/regex.html" target="_blank" rel="noopener">Regular expressions</a>
+          <a href="https://docs.python.org/3.15/howto/sorting.html" target="_blank" rel="noopener">Sorting</a>
+          <a href="https://docs.python.org/3.15/howto/argparse.html" target="_blank" rel="noopener">Argparse</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3><a href="https://docs.python.org/3.15/faq/index.html" target="_blank" rel="noopener">FAQs</a></h3>
+        <p>Frequently asked questions, with answers.</p>
+        <div class="subs">
+          <a href="https://docs.python.org/3.15/faq/general.html" target="_blank" rel="noopener">General</a>
+          <a href="https://docs.python.org/3.15/faq/programming.html" target="_blank" rel="noopener">Programming</a>
+          <a href="https://docs.python.org/3.15/faq/library.html" target="_blank" rel="noopener">Library and extension</a>
+        </div>
+      </div>
+      <div class="item">
+        <h3><a href="https://docs.python.org/3.15/deprecations/index.html" target="_blank" rel="noopener">Deprecations</a></h3>
+        <p>Features scheduled for removal, and the versions that remove them.</p>
+        <div class="subs">
+          <a href="https://docs.python.org/3.15/deprecations/pending-removal-in-future.html" target="_blank" rel="noopener">Pending removal in future versions</a>
+        </div>
+      </div>
+    </div>
+
+    <h2>Working with packages and extensions</h2>
+    <div class="cols tight">
+      <div class="item"><h3><a href="https://docs.python.org/3.15/installing/index.html" target="_blank" rel="noopener">Installing Python Modules</a></h3><p>Installing from the Python Package Index and other sources.</p></div>
+      <div class="item"><h3><a href="https://docs.python.org/3.15/distributing/index.html" target="_blank" rel="noopener">Distributing Python Modules</a></h3><p>Publishing modules for installation by other people.</p></div>
+      <div class="item"><h3><a href="https://docs.python.org/3.15/extending/index.html" target="_blank" rel="noopener">Extending and Embedding</a></h3><p>A tutorial for C and C++ programmers.</p></div>
+      <div class="item"><h3><a href="https://docs.python.org/3.15/c-api/index.html" target="_blank" rel="noopener">Python/C API</a></h3><p>The C API reference for extension and embedding authors.</p></div>
+    </div>
+
+    <h2>Quick reference</h2>
+    <ul class="quick">
+      <li><span>Data types</span><div><a href="https://docs.python.org/3.15/library/stdtypes.html#str" target="_blank" rel="noopener"><code>str</code></a><a href="https://docs.python.org/3.15/library/stdtypes.html#list" target="_blank" rel="noopener"><code>list</code></a><a href="https://docs.python.org/3.15/library/stdtypes.html#dict" target="_blank" rel="noopener"><code>dict</code></a><a href="https://docs.python.org/3.15/library/stdtypes.html#set" target="_blank" rel="noopener"><code>set</code></a><a href="https://docs.python.org/3.15/library/datetime.html" target="_blank" rel="noopener"><code>datetime</code></a><a href="https://docs.python.org/3.15/library/collections.html" target="_blank" rel="noopener"><code>collections</code></a></div></li>
+      <li><span>Files and OS</span><div><a href="https://docs.python.org/3.15/library/pathlib.html" target="_blank" rel="noopener"><code>pathlib</code></a><a href="https://docs.python.org/3.15/library/os.html" target="_blank" rel="noopener"><code>os</code></a><a href="https://docs.python.org/3.15/library/shutil.html" target="_blank" rel="noopener"><code>shutil</code></a><a href="https://docs.python.org/3.15/library/subprocess.html" target="_blank" rel="noopener"><code>subprocess</code></a><a href="https://docs.python.org/3.15/library/json.html" target="_blank" rel="noopener"><code>json</code></a></div></li>
+      <li><span>Concurrency</span><div><a href="https://docs.python.org/3.15/library/asyncio.html" target="_blank" rel="noopener"><code>asyncio</code></a><a href="https://docs.python.org/3.15/library/threading.html" target="_blank" rel="noopener"><code>threading</code></a><a href="https://docs.python.org/3.15/library/multiprocessing.html" target="_blank" rel="noopener"><code>multiprocessing</code></a><a href="https://docs.python.org/3.15/library/concurrent.futures.html" target="_blank" rel="noopener"><code>concurrent.futures</code></a></div></li>
+      <li><span>Testing and tooling</span><div><a href="https://docs.python.org/3.15/library/unittest.html" target="_blank" rel="noopener"><code>unittest</code></a><a href="https://docs.python.org/3.15/library/typing.html" target="_blank" rel="noopener"><code>typing</code></a><a href="https://docs.python.org/3.15/library/logging.html" target="_blank" rel="noopener"><code>logging</code></a><a href="https://docs.python.org/3.15/library/venv.html" target="_blank" rel="noopener"><code>venv</code></a></div></li>
+    </ul>
+
+    <h2>Indices and tables</h2>
+    <ul class="idx">
+      <li><a href="https://docs.python.org/3.15/py-modindex.html" target="_blank" rel="noopener">Global module index</a><span>Quick access to all modules</span></li>
+      <li><a href="https://docs.python.org/3.15/genindex.html" target="_blank" rel="noopener">General index</a><span>All functions, classes and terms</span></li>
+      <li><a href="https://docs.python.org/3.15/glossary.html" target="_blank" rel="noopener">Glossary</a><span>Terms explained</span></li>
+      <li><a href="https://docs.python.org/3.15/search.html" target="_blank" rel="noopener">Search page</a><span>Search this documentation</span></li>
+      <li><a href="https://docs.python.org/3.15/contents.html" target="_blank" rel="noopener">Complete table of contents</a><span>All sections and subsections</span></li>
+    </ul>
+
+    <h2>Project information</h2>
+    <ul class="idx">
+      <li><a href="https://docs.python.org/3.15/bugs.html" target="_blank" rel="noopener">Reporting issues</a></li>
+      <li><a href="https://devguide.python.org/documentation/help-documenting/" target="_blank" rel="noopener">Contributing to docs</a></li>
+      <li><a href="https://docs.python.org/3.15/download.html" target="_blank" rel="noopener">Download the documentation</a></li>
+      <li><a href="https://docs.python.org/3.15/about.html" target="_blank" rel="noopener">About this documentation</a></li>
+      <li><a href="https://docs.python.org/3.15/license.html" target="_blank" rel="noopener">History and license of Python</a></li>
+      <li><a href="https://docs.python.org/3.15/copyright.html" target="_blank" rel="noopener">Copyright</a></li>
+    </ul>
+  </div>
+
+  <aside class="rail" aria-label="Sidebar">
+    <section>
+      <h3>Quick search</h3>
+      <div class="search">
+        <input id="q" type="search" placeholder="e.g. pathlib, asyncio.run" aria-label="Search the documentation" autocomplete="off">
+        <a id="go" class="btn" href="https://docs.python.org/3.15/search.html" target="_blank" rel="noopener">Search 3.15.0 docs</a>
+      </div>
+    </section>
+    <section>
+      <h3>Download</h3>
+      <ul>
+        <li><a href="https://docs.python.org/3.15/download.html" target="_blank" rel="noopener">Download these documents</a></li>
+      </ul>
+    </section>
+    <section>
+      <h3>Other versions</h3>
+      <ul>
+        <li><a href="https://docs.python.org/dev/" target="_blank" rel="noopener">3.16 (dev)</a><span class="tag">in development</span></li>
+        <li><span><b>3.15.0</b></span><span class="tag">stable</span></li>
+        <li><a href="https://docs.python.org/3.14/" target="_blank" rel="noopener">3.14</a><span class="tag">bugfix</span></li>
+        <li><a href="https://docs.python.org/3.13/" target="_blank" rel="noopener">3.13</a><span class="tag">security</span></li>
+        <li><a href="https://docs.python.org/3.12/" target="_blank" rel="noopener">3.12</a><span class="tag">security</span></li>
+        <li><a href="https://docs.python.org/3.11/" target="_blank" rel="noopener">3.11</a><span class="tag">security</span></li>
+        <li><a href="https://www.python.org/doc/versions/" target="_blank" rel="noopener">All versions</a></li>
+      </ul>
+    </section>
+    <section>
+      <h3>Related</h3>
+      <ul>
+        <li><a href="https://www.python.org/" target="_blank" rel="noopener">python.org</a></li>
+        <li><a href="https://peps.python.org/" target="_blank" rel="noopener">PEP index</a></li>
+        <li><a href="https://pypi.org/" target="_blank" rel="noopener">Package Index (PyPI)</a></li>
+        <li><a href="https://devguide.python.org/" target="_blank" rel="noopener">Developer's Guide</a></li>
+      </ul>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <div class="in">
+    <span>Unofficial design study of a Python 3.15.0 documentation home page. Every link opens the real pages on docs.python.org.</span>
+    <span>Python and the Python logos are trademarks of the Python Software Foundation. This page uses a neutral placeholder mark, not the logo.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btns = document.querySelectorAll('.theme button');
+  function apply(mode) {
+    if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode);
+    else root.removeAttribute('data-theme');
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode)); });
+  }
+  var saved = 'auto';
+  try { saved = localStorage.getItem('pydocs-theme') || 'auto'; } catch (e) {}
+  apply(saved);
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var m = b.getAttribute('data-mode');
+      apply(m);
+      try { localStorage.setItem('pydocs-theme', m); } catch (e) {}
+    });
+  });
+
+  var menus = document.querySelectorAll('details.menu');
+  menus.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) menus.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+  document.addEventListener('click', function (e) {
+    menus.forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') menus.forEach(function (d) { d.open = false; });
+  });
+
+  var q = document.getElementById('q'), go = document.getElementById('go');
+  function upd() {
+    var v = q.value.trim();
+    go.href = 'https://docs.python.org/3.15/search.html' + (v ? '?q=' + encodeURIComponent(v) : '');
+  }
+  q.addEventListener('input', upd);
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { upd(); go.click(); } });
+})();
+</script>
+
+</html>
